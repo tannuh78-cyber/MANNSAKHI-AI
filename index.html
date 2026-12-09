@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MannSakhi AI – Private Regional Mental Wellness Screener & Referral Assistant</title>
+  <style>
+    :root {
+      --primary: #4a3f8c;
+      --secondary: #008080;
+      --accent: #f4a261;
+      --bg: #f8f9fc;
+      --card: #ffffff;
+      --text: #222639;
+      --muted: #5a607f;
+      --danger: #c0392b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header h1 { font-size: 1.3rem; letter-spacing: 0.5px; }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 16px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a:hover { text-decoration: underline; }
+    .hero {
+      background: linear-gradient(135deg, #ede9fe, #e0f2fe);
+      padding: 3.5rem 5%;
+      text-align: center;
+    }
+    .hero h2 { font-size: 2rem; color: var(--primary); margin-bottom: 0.8rem; }
+    .hero p { max-width: 720px; margin: 0 auto 1.5rem; color: var(--muted); font-size: 1.05rem; }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-secondary { background: var(--secondary); margin-left: 10px; }
+    section { padding: 3rem 5%; max-width: 1100px; margin: auto; }
+    h3.section-title { font-size: 1.6rem; color: var(--primary); margin-bottom: 1.2rem; border-left: 5px solid var(--secondary); padding-left: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+    .card {
+      background: var(--card);
+      padding: 1.4rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .card h4 { color: var(--secondary); margin-bottom: 0.5rem; font-size: 1.1rem; }
+    .disclaimer {
+      background: #fff8e7;
+      border-left: 4px solid var(--accent);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1.2rem;
+      font-size: 0.92rem;
+    }
+    .screener-box {
+      background: #fff;
+      padding: 1.8rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    .question { margin-bottom: 1.2rem; }
+    .question label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+    select {
+      width: 100%;
+      padding: 0.6rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 0.95rem;
+    }
+    #resultBox {
+      margin-top: 1.2rem;
+      padding: 1rem;
+      border-radius: 8px;
+      background: #eef6ff;
+      display: none;
+    }
+    .helpline-banner {
+      background: #fdecea;
+      border: 1px solid #f5c6cb;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .helpline-banner h4 { color: var(--danger); font-size: 1.2rem; margin-bottom: 0.5rem; }
+    footer {
+      background: #1e1b38;
+      color: #ddd;
+      text-align: center;
+      padding: 1.5rem 5%;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>MANNSAKHI AI</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#screener">Wellness Check</a>
+    <a href="#impact">Impact & Goal</a>
+    <a href="#get-help">Get Help</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h2>Private Regional Mental Wellness Screener & Referral Assistant</h2>
+  <p>An empathetic, confidential, regional-language AI companion designed for working women, young mothers, and female college students to check in on their emotional well-being without stigma or financial barriers.</p>
+  <a href="#screener" class="btn">Start Anonymous Check-In</a>
+  <a href="#get-help" class="btn btn-secondary">24/7 Helpline (Tele-MANAS)</a>
+</div>
+
+<section id="how-it-works">
+  <h3 class="section-title">How It Works</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>1. Regional Language Support</h4>
+      <p>Powered by Natural Language Processing (NLP) and LLMs tailored for regional Indian languages such as Hindi so women can express feelings naturally.</p>
+    </div>
+    <div class="card">
+      <h4>2. Informal Wellness Screening</h4>
+      <p>Conducts gentle conversational check-ins aligned with validated psychometric frameworks (<strong>PHQ-9</strong> & <strong>GAD-7</strong>) to detect early signs of stress, anxiety, depression, or postpartum distress.</p>
+    </div>
+    <div class="card">
+      <h4>3. 100% Private (Zero-PII)</h4>
+      <p>No name, phone number, or personal identity registration required. Conversations are never stored against personal identifiers.</p>
+    </div>
+  </div>
+  <div class="disclaimer">
+    <strong>Important Disclaimer:</strong> MannSakhi AI is an early awareness and self-screening assistant, <em>not</em> a medical or clinical diagnostic tool. For clinical evaluation, please connect with qualified professionals via Tele-MANAS.
+  </div>
+</section>
+
+<section id="screener">
+  <h3 class="section-title">Quick Anonymous Self-Check (PHQ & GAD Based)</h3>
+  <div class="screener-box">
+    <p style="margin-bottom:1rem; color:var(--muted);">Over the last 2 weeks, how often have you been bothered by the following? (पिछले 2 हफ्तों में आपने कितनी बार ऐसा महसूस किया है?)</p>
+    
+    <div class="question">
+      <label>1. Little interest or pleasure in doing things (कामों में मन न लगना या खुशी महसूस न होना)</label>
+      <select id="q1">
+        <option value="0">Not at all (बिलकुल नहीं) - 0</option>
+        <option value="1">Several days (कई दिन) - 1</option>
+        <option value="2">More than half the days (आधे से ज़्यादा दिन) - 2</option>
+        <option value="3">Nearly every day (लगभग हर दिन) - 3</option>
+      </select>
+    </div>
+
+    <div class="question">
+      <label>2. Feeling down, depressed, or hopeless (उदास, निराश या असहाय महसूस करना)</label>
+      <select id="q2">
+        <option value="0">Not at all (बिलकुल नहीं) - 0</option>
+        <option value="1">Several days (कई दिन) - 1</option>
+        <option value="2">More than half the days (आधे से ज़्यादा दिन) - 2</option>
+        <option value="3">Nearly every day (लगभग हर दिन) - 3</option>
+      </select>
+    </div>
+
+    <div class="question">
+      <label>3. Feeling nervous, anxious, or on edge (घबराहट, बेचैनी या अत्यधिक चिंता होना)</label>
+      <select id="q3">
+        <option value="0">Not at all (बिलकुल नहीं) - 0</option>
+        <option value="1">Several days (कई दिन) - 1</option>
+        <option value="2">More than half the days (आधे से ज़्यादा दिन) - 2</option>
+        <option value="3">Nearly every day (लगभग हर दिन) - 3</option>
+      </select>
+    </div>
+
+    <div class="question">
+      <label>4. Trouble relaxing or sleeping properly (आराम करने या नींद आने में परेशानी होना)</label>
+      <select id="q4">
+        <option value="0">Not at all (बिलकुल नहीं) - 0</option>
+        <option value="1">Several days (कई दिन) - 1</option>
+        <option value="2">More than half the days (आधे से ज़्यादा दिन) - 2</option>
+        <option value="3">Nearly every day (लगभग हर दिन) - 3</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="evaluateCheck()">Check Wellness Feedback</button>
+    <div id="resultBox"></div>
+  </div>
+</section>
+
+<section id="impact">
+  <h3 class="section-title">Impact, Target Users & SDG Alignment</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>Primary Beneficiaries</h4>
+      <p>Working women, young mothers (postpartum care), and female college students (aged 18–45) in Tier-2, Tier-3, and rural areas facing social stigma or financial/mobility barriers.</p>
+    </div>
+    <div class="card">
+      <h4>Secondary Users</h4>
+      <p>Local community health workers (<strong>ASHAs / ANMs</strong>) and educators needing accessible preliminary screening tools.</p>
+    </div>
+    <div class="card">
+      <h4>UN SDG Alignment</h4>
+      <p><strong>SDG 3:</strong> Good Health & Well-Being (Target 3.4 – Mental Health).<br><strong>SDG 5:</strong> Gender Equality & accessible healthcare for women.</p>
+    </div>
+  </div>
+</section>
+
+<section id="get-help">
+  <h3 class="section-title">Get Help – You Are Not Alone</h3>
+  <div class="helpline-banner">
+    <h4>24/7 Free Government Mental Health Helpline (Tele-MANAS)</h4>
+    <p>Call Toll-Free: <strong>14416</strong> or <strong>1800-891-4416</strong> (Available in Hindi, English, and regional Indian languages).</p>
+    <ul style="margin-top:0.8rem; margin-left:1.2rem;">
+      <li>Take 5 slow, deep breaths and drink a glass of water.</li>
+      <li>Step away from stressful surroundings for a few minutes.</li>
+      <li>Reach out to a trusted family member, friend, or ASHA/health worker.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p><strong>MannSakhi AI</strong> | Developed by <strong>Tannu Kumari</strong> (Department of Psychology, B.S. College, Danapur, Patna) | AICW 2.0 Project</p>
+</footer>
+
+<script>
+  function evaluateCheck() {
+    const total =
+      parseInt(document.getElementById('q1').value) +
+      parseInt(document.getElementById('q2').value) +
+      parseInt(document.getElementById('q3').value) +
+      parseInt(document.getElementById('q4').value);
+
+    const box = document.getElementById('resultBox');
+    box.style.display = 'block';
+
+    if (total <= 3) {
+      box.innerHTML = `<strong>Score: ${total}/12 (Mild / Low Distress)</strong><br>Your responses suggest low emotional distress right now. Keep practicing regular self-care, rest, and open conversations with loved ones.`;
+    } else if (total <= 7) {
+      box.innerHTML = `<strong>Score: ${total}/12 (Moderate Emotional Stress)</strong><br>You may be experiencing noticeable stress or low mood. Consider speaking with a counselor or calling <strong>Tele-MANAS (14416)</strong> for free, confidential guidance in your language.`;
+    } else {
+      box.innerHTML = `<strong>Score: ${total}/12 (Elevated Distress – Support Recommended)</strong><br>You are carrying a heavy emotional load. Please reach out today to <strong>Tele-MANAS at 14416</strong> (24/7 free & confidential government support) or talk to a trusted healthcare professional.`;
+    }
+  }
+</script>
+
+</body>
+</html>
